@@ -35,15 +35,11 @@ export function ServiceCard({ service, index }: { service: Service; index: numbe
             <Icon className="relative size-20 text-electric-700/60" strokeWidth={1.1} />
           </div>
         )}
+        {/* Licence attribution for placeholder photos: required by CC BY-SA, shown as plain text (not a link). */}
         {image?.credit && (
-          <a
-            href={image.credit.href}
-            target="_blank"
-            rel="noopener noreferrer license"
-            className="absolute right-2 bottom-2 rounded bg-white/85 px-1.5 py-0.5 text-[10px] leading-tight text-body hover:text-ink"
-          >
+          <span className="pointer-events-none absolute right-2 bottom-2 rounded bg-white/85 px-1.5 py-0.5 text-[10px] leading-tight text-body">
             {image.credit.text}
-          </a>
+          </span>
         )}
         <span aria-hidden className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink tabular-nums shadow-soft">
           {String(index + 1).padStart(2, "0")}
