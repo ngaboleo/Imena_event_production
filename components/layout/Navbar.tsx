@@ -40,8 +40,8 @@ export function Navbar() {
     };
   }, [open]);
 
-  // Every page opens on a dark image band, so the bar starts transparent.
-  const solid = scrolled || open;
+  // The bar is always light; it gains a shadow once the page scrolls.
+  const raised = scrolled || open;
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const close = () => setOpen(false);
 
@@ -49,25 +49,23 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-300",
-          solid
-            ? "border-b border-edge bg-night-950/85 backdrop-blur-xl"
-            : "border-b border-transparent bg-gradient-to-b from-night-950/70 to-transparent",
+          "fixed inset-x-0 top-0 z-50 border-b bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur-xl transition-[border-color,box-shadow] duration-300",
+          raised ? "border-line shadow-soft" : "border-transparent",
         )}
       >
         <nav aria-label="Main" className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <Logo priority />
 
-          <ul className="hidden items-center gap-0.5 lg:flex">
+          <ul className="hidden items-center gap-1 lg:flex">
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "relative rounded-full px-3 py-2 text-sm transition-colors xl:px-4 xl:text-[0.95rem]",
-                    isActive(item.href) ? "text-white" : "text-white/70 hover:text-white",
-                    "after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-electric-500 after:transition-transform after:duration-300 hover:after:scale-x-100 xl:after:inset-x-4",
+                    "relative rounded-full px-3 py-2 text-[0.95rem] font-medium transition-colors xl:px-4",
+                    isActive(item.href) ? "text-ink" : "text-muted hover:text-ink",
+                    "after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-gold-400 after:transition-transform after:duration-300 hover:after:scale-x-100 xl:after:inset-x-4",
                     isActive(item.href) && "after:scale-x-100",
                   )}
                 >
@@ -78,6 +76,17 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
+            {hasWhatsApp && (
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat with us on WhatsApp"
+                className="hidden size-11 items-center justify-center rounded-full text-whatsapp transition-colors hover:bg-whatsapp/10 md:inline-flex"
+              >
+                <SocialIcon network="whatsapp" className="size-5" />
+              </a>
+            )}
             <div className="hidden sm:block">
               <ButtonLink href={QUOTE_HREF}>Get a Quote</ButtonLink>
             </div>
@@ -87,7 +96,7 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="inline-flex size-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/5 lg:hidden"
             >
               {open ? <X className="size-6" /> : <Menu className="size-6" />}
             </button>
@@ -100,14 +109,14 @@ export function Navbar() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 top-[calc(5rem+env(safe-area-inset-top))] bottom-0 z-[45] overflow-y-auto bg-night-950 lg:hidden"
+        className="fixed inset-x-0 top-[calc(5rem+env(safe-area-inset-top))] bottom-0 z-[45] overflow-y-auto border-t border-line bg-white lg:hidden"
       >
         <div className="flex min-h-full flex-col px-5 pt-4 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:px-8">
           <ul className="flex flex-col">
             {mainNav.map((item, i) => (
               <li
                 key={item.href}
-                className="animate-fade-up border-b border-edge"
+                className="animate-fade-up border-b border-line"
                 style={{ animationDelay: `${i * 40}ms`, animationDuration: "0.5s" }}
               >
                 <Link
@@ -116,11 +125,11 @@ export function Navbar() {
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
                     "flex items-center justify-between py-4 text-2xl font-semibold",
-                    isActive(item.href) ? "text-electric-400" : "text-white",
+                    isActive(item.href) ? "text-electric-700" : "text-ink",
                   )}
                 >
                   {item.label}
-                  <span aria-hidden className={cn("size-1.5 rounded-full", isActive(item.href) ? "bg-electric-400" : "bg-white/15")} />
+                  <span aria-hidden className={cn("size-1.5 rounded-full", isActive(item.href) ? "bg-gold-400" : "bg-line")} />
                 </Link>
               </li>
             ))}
@@ -138,12 +147,12 @@ export function Navbar() {
             )}
           </div>
 
-          <div className="mt-auto space-y-3 pt-10 text-fog">
-            <a href={phoneUrl()} className="flex items-center gap-3 hover:text-white">
-              <Phone className="size-4 text-electric-400" /> {siteConfig.contact.phone}
+          <div className="mt-auto space-y-3 pt-10 text-muted">
+            <a href={phoneUrl()} className="flex items-center gap-3 hover:text-ink">
+              <Phone className="size-4 text-electric-700" /> {siteConfig.contact.phone}
             </a>
-            <a href={emailUrl()} className="flex items-center gap-3 break-all hover:text-white">
-              <Mail className="size-4 shrink-0 text-electric-400" /> {siteConfig.contact.email}
+            <a href={emailUrl()} className="flex items-center gap-3 break-all hover:text-ink">
+              <Mail className="size-4 shrink-0 text-electric-700" /> {siteConfig.contact.email}
             </a>
           </div>
         </div>

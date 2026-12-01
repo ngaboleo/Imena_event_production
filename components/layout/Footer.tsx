@@ -9,7 +9,7 @@ import { footerNav } from "@/data/navigation";
 import { emailUrl, hasWhatsApp, phoneUrl, whatsappUrl } from "@/lib/contact";
 
 function FooterHeading({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-5 text-xs font-semibold tracking-[0.22em] text-electric-400 uppercase">{children}</h2>;
+  return <h2 className="mb-5 text-xs font-semibold tracking-[0.22em] text-gold-300 uppercase">{children}</h2>;
 }
 
 export function Footer() {
@@ -17,13 +17,13 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-edge bg-night-900 text-fog">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric-500/60 to-transparent" />
+    <footer className="relative bg-navy-900 text-white/75">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/70 to-transparent" />
       <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:py-20">
         <div className="sm:col-span-2 lg:col-span-5">
           <FullLogo className="w-40" />
           <p className="mt-6 text-xl font-semibold text-white">{siteConfig.name}</p>
-          <p className="mt-1 text-electric-300">{siteConfig.tagline}</p>
+          <p className="mt-1 text-gold-300">{siteConfig.tagline}</p>
           <p className="mt-4 max-w-sm leading-relaxed">{siteConfig.summary}</p>
           <SocialLinks className="mt-7" />
         </div>
@@ -46,7 +46,7 @@ export function Footer() {
           <ul className="space-y-4">
             <li>
               <a href={phoneUrl()} className="flex items-start gap-3 transition-colors hover:text-white">
-                <Phone className="mt-0.5 size-4 shrink-0 text-electric-400" /> {contact.phone}
+                <Phone className="mt-0.5 size-4 shrink-0 text-gold-400" /> {contact.phone}
               </a>
             </li>
             {hasWhatsApp && (
@@ -57,26 +57,26 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="flex items-start gap-3 transition-colors hover:text-white"
                 >
-                  <SocialIcon network="whatsapp" className="mt-0.5 size-4 shrink-0 text-electric-400" />
+                  <SocialIcon network="whatsapp" className="mt-0.5 size-4 shrink-0 text-gold-400" />
                   WhatsApp: {contact.whatsapp}
                 </a>
               </li>
             )}
             <li>
               <a href={emailUrl()} className="flex items-start gap-3 break-all transition-colors hover:text-white">
-                <Mail className="mt-0.5 size-4 shrink-0 text-electric-400" /> {contact.email}
+                <Mail className="mt-0.5 size-4 shrink-0 text-gold-400" /> {contact.email}
               </a>
             </li>
             <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-electric-400" /> {contact.location}
+              <MapPin className="mt-0.5 size-4 shrink-0 text-gold-400" /> {contact.location}
             </li>
           </ul>
           <p className="mt-8 text-sm tracking-wide text-white/80">{siteConfig.serviceHighlights.join(" • ")}</p>
         </div>
       </Container>
 
-      <div className="border-t border-edge">
-        <Container className="flex flex-col gap-2 py-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-white/10">
+        <Container className="flex flex-col gap-2 py-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {siteConfig.name}. All Rights Reserved.
           </p>

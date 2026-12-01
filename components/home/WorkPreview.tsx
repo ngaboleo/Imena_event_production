@@ -6,7 +6,7 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 
 export function WorkPreview() {
   return (
-    <section aria-labelledby="work-title" className="border-t border-edge bg-night-900 py-20 sm:py-28">
+    <section aria-labelledby="work-title" className="bg-white py-20 sm:py-28">
       <Container>
         <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionTitle
@@ -19,7 +19,7 @@ export function WorkPreview() {
             View all work <ArrowRight className="size-4" />
           </ButtonLink>
         </div>
-        <Gallery showFilters={false} limit={5} />
+        <Gallery showFilters={false} limit={6} />
       </Container>
     </section>
   );

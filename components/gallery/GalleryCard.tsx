@@ -19,9 +19,9 @@ export function GalleryCard({ item, onOpen }: GalleryCardProps) {
       type="button"
       onClick={onOpen}
       aria-label={`${isVideo ? "Play video" : "Enlarge photo"}: ${item.caption}`}
-      className="group relative block w-full overflow-hidden rounded-card border border-edge bg-night-800 text-left"
+      className="group relative block w-full overflow-hidden rounded-card border border-line bg-white text-left shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
     >
-      <div className={cn("relative", aspect[item.orientation ?? "landscape"])}>
+      <div className={cn("relative overflow-hidden bg-surface", aspect[item.orientation ?? "landscape"])}>
         {still ? (
           <Image
             src={still}
@@ -42,17 +42,18 @@ export function GalleryCard({ item, onOpen }: GalleryCardProps) {
           />
         )}
         {isVideo && (
-          <span className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/40 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-electric-600">
+          <span className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink shadow-lift transition-all duration-300 group-hover:scale-110 group-hover:bg-gold-400">
             <Play className="ml-1 size-7" fill="currentColor" />
           </span>
         )}
       </div>
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night-950/90 via-night-950/40 to-transparent p-5 pt-16">
-        <p className="text-xs font-medium tracking-wide text-electric-300 uppercase">
+      {/* Caption sits below the photo, never on top of it. */}
+      <div className="p-5">
+        <p className="text-xs font-semibold tracking-wide text-electric-700 uppercase">
           {galleryCategoryLabel[item.category]}
           {isVideo && " · Video"}
         </p>
-        <p className="mt-1 text-lg leading-snug font-medium text-white">{item.caption}</p>
+        <p className="mt-1 text-lg leading-snug font-medium text-ink">{item.caption}</p>
       </div>
     </button>
   );

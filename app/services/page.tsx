@@ -23,7 +23,11 @@ export default function ServicesPage() {
         eyebrow="Our Services"
         title="Planning and production, delivered by one team"
         intro="From coordination to sound, lighting, LED screens, video and live streaming, we bring every part of your event together."
-        image={{ src: "/images/services/ourservice.jpg", alt: "" }}
+        image={{
+          src: "/images/services/imena-speaker-jbl.jpeg",
+          alt: "IMENA JBL line-array speakers prepared for an event",
+          position: "50% 45%",
+        }}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={QUOTE_HREF} size="lg">
@@ -33,14 +37,14 @@ export default function ServicesPage() {
       </PageHeader>
 
       {/* Quick navigation between services */}
-      <nav aria-label="Services on this page" className="sticky top-[calc(5rem+env(safe-area-inset-top))] z-30 border-y border-edge bg-night-950/90 backdrop-blur-xl">
+      <nav aria-label="Services on this page" className="sticky top-[calc(5rem+env(safe-area-inset-top))] z-30 border-y border-line bg-white/95 backdrop-blur-xl">
         <Container>
           <ul className="-mx-5 flex gap-1 overflow-x-auto px-5 py-3 [scrollbar-width:none] sm:mx-0 sm:px-0">
             {services.map((s) => (
               <li key={s.slug} className="shrink-0">
                 <Link
                   href={`#${s.slug}`}
-                  className="block rounded-full px-4 py-2 text-sm text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+                  className="block rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:bg-sky hover:text-ink"
                 >
                   {s.title}
                 </Link>
@@ -50,18 +54,16 @@ export default function ServicesPage() {
         </Container>
       </nav>
 
-      <section aria-label="Services" className="py-16 sm:py-24">
+      <section aria-label="Services" className="bg-surface py-16 sm:py-24">
         <Container>
           <ServicesGrid />
-          <p className="mt-10 text-center text-fog">
+          <p className="mt-10 text-center text-muted">
             Every event is quoted individually, based on the venue, audience, program and technical requirements.
           </p>
         </Container>
       </section>
 
-      <div className="border-t border-edge bg-night-900">
-        <Process />
-      </div>
+      <Process />
       <CallToAction
         title="Discuss Your Event"
         text="Not sure exactly what you need? Describe your event and we'll recommend the right production solution."

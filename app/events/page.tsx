@@ -29,10 +29,14 @@ export default function EventsPage() {
         eyebrow="Events We Cover"
         title="Events We Cover"
         intro={`${siteConfig.name} provides professional event planning and production solutions for different types of events.`}
-        image={{ src: "/images/hero/CaleboEvent.jpg", alt: "" }}
+        image={{
+          src: "/images/services/imena-speaker2.jpeg",
+          alt: "IMENA sound system at an indoor reception with guests seated at decorated tables",
+          position: "50% 60%",
+        }}
       />
 
-      <section aria-labelledby="event-types-title" className="py-16 sm:py-24">
+      <section aria-labelledby="event-types-title" className="bg-white py-16 sm:py-24">
         <Container>
           <h2 id="event-types-title" className="sr-only">
             Event types
@@ -41,7 +45,7 @@ export default function EventsPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="clients-title" className="border-y border-edge bg-night-900 py-20 sm:py-28">
+      <section aria-labelledby="clients-title" className="bg-sky py-20 sm:py-28">
         <Container>
           <SectionTitle
             id="clients-title"
@@ -51,15 +55,17 @@ export default function EventsPage() {
           />
           <div className="mt-14 grid gap-4 md:grid-cols-3">
             {groups.map(({ audience, title, icon: Icon }) => (
-              <div key={audience} className="rounded-card border border-edge bg-night-850 p-7">
-                <Icon className="size-7 text-electric-400" strokeWidth={1.5} />
+              <div key={audience} className="rounded-card border border-line bg-white p-7 shadow-soft">
+                <span className="flex size-12 items-center justify-center rounded-xl bg-cream text-gold-700 ring-1 ring-gold-400/40">
+                  <Icon className="size-6" strokeWidth={1.6} />
+                </span>
                 <h3 className="mt-5 text-xl">{title}</h3>
-                <ul className="mt-4 space-y-2 text-fog">
+                <ul className="mt-4 space-y-2 text-body">
                   {eventCategories
                     .filter((e) => e.audience.includes(audience))
                     .map((e) => (
                       <li key={e.title} className="flex items-center gap-2.5">
-                        <span aria-hidden className="size-1.5 rounded-full bg-electric-500" />
+                        <span aria-hidden className="size-1.5 rounded-full bg-gold-500" />
                         {e.title}
                       </li>
                     ))}

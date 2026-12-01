@@ -1,24 +1,28 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "outline" | "ghost" | "white" | "whatsapp";
+type Variant = "primary" | "secondary" | "outline" | "ghost" | "white" | "outlineLight" | "whatsapp";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition-all duration-200 ease-out disabled:pointer-events-none disabled:opacity-60 active:scale-[0.98] whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-wide transition-all duration-200 ease-out disabled:pointer-events-none disabled:opacity-60 active:scale-[0.98] whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-electric-600 text-white hover:bg-electric-500 shadow-[0_10px_30px_-10px_rgb(47_134_255/0.8)] hover:shadow-[0_14px_36px_-10px_rgb(47_134_255/0.9)]",
-  outline: "border border-white/25 text-white backdrop-blur-sm hover:border-white hover:bg-white hover:text-night-950",
-  ghost: "text-white hover:bg-white/10",
-  white: "bg-white text-night-950 hover:bg-electric-300",
-  whatsapp: "bg-[#1f9d55] text-white hover:bg-[#1a8a4a]",
+  /** Gold call to action (Get a Quote). */
+  primary: "bg-gold-400 text-ink shadow-gold hover:-translate-y-0.5 hover:bg-gold-500",
+  /** Solid navy, for the second action next to a gold button. */
+  secondary: "bg-ink text-white shadow-soft hover:-translate-y-0.5 hover:bg-electric-700",
+  outline: "border border-ink/20 bg-white text-ink hover:border-ink hover:bg-ink hover:text-white",
+  ghost: "text-ink hover:bg-ink/5",
+  /** For use on dark backgrounds. */
+  white: "bg-white text-ink hover:bg-gold-300",
+  outlineLight: "border border-white/30 text-white hover:border-white hover:bg-white hover:text-ink",
+  whatsapp: "bg-whatsapp text-white shadow-soft hover:-translate-y-0.5 hover:bg-whatsapp-hover",
 };
 
 const sizes: Record<Size, string> = {
   md: "h-11 px-5 text-sm",
-  lg: "h-13 px-7 text-[0.95rem]",
+  lg: "h-13 px-7 text-base",
 };
 
 export function buttonClasses(variant: Variant = "primary", size: Size = "md", className?: string) {

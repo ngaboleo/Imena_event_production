@@ -5,6 +5,8 @@ export interface ImageAsset {
   alt: string;
   /** Attribution for licensed placeholder photos (shown small on the image). Omit for your own photos. */
   credit?: { text: string; href: string };
+  /** CSS object-position used when the photo is cropped, e.g. "50% 30%". */
+  position?: string;
 }
 
 export interface NavItem {
@@ -21,6 +23,8 @@ export interface Service {
   icon: LucideIcon;
   /** Optional illustrative photo. Cards without one show an icon panel. */
   image?: ImageAsset;
+  /** Optional short muted clip (.mp4 in /public) played on the /services card; `image` is its poster. */
+  video?: string;
 }
 
 export interface Feature {

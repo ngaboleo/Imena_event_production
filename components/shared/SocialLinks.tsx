@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const networks: SocialNetworkKey[] = ["instagram", "tiktok"];
 
 const iconClasses =
-  "inline-flex size-11 items-center justify-center rounded-full border border-edge text-white/80 transition-colors";
+  "inline-flex size-11 items-center justify-center rounded-full border border-white/20 text-white/85 transition-colors";
 
 /**
  * Instagram and TikTok icons. A network is only linked once its URL is set
@@ -26,7 +26,7 @@ export function SocialLinks({ className }: { className?: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${handle} on ${label}`}
-                className={cn(iconClasses, "hover:border-electric-400 hover:bg-electric-600 hover:text-white")}
+                className={cn(iconClasses, "hover:border-gold-400 hover:bg-gold-400 hover:text-ink")}
               >
                 <SocialIcon network={key} className="size-4" />
               </a>

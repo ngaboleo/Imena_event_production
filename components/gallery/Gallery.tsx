@@ -48,14 +48,14 @@ export function Gallery({ items = allItems, showFilters = true, limit }: Gallery
                 onClick={() => setFilter(cat.id)}
                 aria-pressed={active}
                 className={cn(
-                  "flex h-11 shrink-0 items-center gap-2 rounded-full border px-5 text-sm transition-colors",
+                  "flex h-11 shrink-0 items-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors",
                   active
-                    ? "border-electric-500 bg-electric-600 text-white"
-                    : "border-edge bg-night-850 text-white/80 hover:border-electric-500/60 hover:text-white",
+                    ? "border-ink bg-ink text-white"
+                    : "border-line bg-white text-body hover:border-ink/40 hover:text-ink",
                 )}
               >
                 {cat.label}
-                <span className={cn("text-xs tabular-nums", active ? "text-white/80" : "text-fog")}>
+                <span className={cn("text-xs tabular-nums", active ? "text-gold-300" : "text-muted")}>
                   {counts[cat.id] ?? 0}
                 </span>
               </button>
@@ -65,15 +65,15 @@ export function Gallery({ items = allItems, showFilters = true, limit }: Gallery
       )}
 
       {visible.length === 0 ? (
-        <div className="flex flex-col items-center rounded-card border border-dashed border-white/15 bg-night-850 px-6 py-16 text-center">
-          <ImagePlus className="size-10 text-electric-400" strokeWidth={1.4} />
-          <p className="mt-4 text-lg font-medium">{activeLabel} photos &amp; videos coming soon</p>
-          <p className="mt-1 max-w-md text-fog">
+        <div className="flex flex-col items-center rounded-card border border-dashed border-line bg-surface px-6 py-16 text-center">
+          <ImagePlus className="size-10 text-electric-700" strokeWidth={1.4} />
+          <p className="mt-4 text-lg font-medium text-ink">{activeLabel} photos &amp; videos coming soon</p>
+          <p className="mt-1 max-w-md text-muted">
             We&apos;re preparing media from our recent productions. Choose another category to see more of our work.
           </p>
         </div>
       ) : (
-        <ul aria-live="polite" className="columns-1 gap-5 sm:columns-2 lg:columns-3 [&>li]:mb-5">
+        <ul aria-live="polite" className="columns-1 gap-6 sm:columns-2 lg:columns-3 [&>li]:mb-6">
           {visible.map((item, i) => (
             <li key={item.id} className="break-inside-avoid">
               <GalleryCard item={item} onOpen={() => setOpenIndex(i)} />

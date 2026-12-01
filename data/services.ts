@@ -46,7 +46,11 @@ export const services: Service[] = [
     description:
       "We provide professional technical production for events, including sound, lighting, LED screens, video, and other audio-visual requirements.",
     icon: Clapperboard,
-    image: { src: "/images/services/Corporate event.jpg", alt: "Production control desk in front of a lit stage" },
+    image: {
+      src: "/images/hero/imena-homepage-background.jpeg",
+      alt: "Conference production by IMENA with LED screens, stage lighting and mixing consoles",
+      position: "50% 40%",
+    },
   },
   {
     slug: "sound-systems",
@@ -55,7 +59,11 @@ export const services: Service[] = [
     description:
       "We deliver professional sound solutions for weddings, conferences, corporate events, parties, graduations, roadshows, and other occasions.",
     icon: AudioLines,
-    image: { src: "/images/gallery/imena-line-array.jpg", alt: "Line-array speakers and subwoofers prepared for an event" },
+    image: {
+      src: "/images/services/imena-speaker2.jpeg",
+      alt: "IMENA line-array speaker system set up at an indoor reception with guests",
+      position: "50% 55%",
+    },
   },
   {
     slug: "lighting",
@@ -64,7 +72,11 @@ export const services: Service[] = [
     description:
       "We provide event lighting solutions designed to create the right atmosphere and enhance stages, venues, performances, and celebrations.",
     icon: Lightbulb,
-    image: { src: "/images/hero/lighting.jpg", alt: "Moving-head and wash lights rigged on a stage truss" },
+    image: {
+      src: "/images/services/imena-lighting.jpeg",
+      alt: "IMENA moving-head beam light fixture",
+      position: "50% 30%",
+    },
   },
   {
     slug: "led-screens",
@@ -73,7 +85,11 @@ export const services: Service[] = [
     description:
       "We provide LED screens and video walls for presentations, branding, entertainment, stage visuals, conferences, and large events.",
     icon: MonitorPlay,
-    image: { src: "/images/hero/CaleboEvent.jpg", alt: "Stage with a large LED backdrop during a live performance" },
+    image: {
+      src: "/videos/imena-led-screen-poster.jpg",
+      alt: "Large IMENA LED screen showing video content at an event venue",
+    },
+    video: "/videos/imena-led-screen.mp4",
   },
   {
     slug: "videography",

@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 
 export function EventsSection() {
   return (
-    <section aria-labelledby="events-title" className="py-20 sm:py-28">
+    <section aria-labelledby="events-title" className="bg-white py-20 sm:py-28">
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionTitle

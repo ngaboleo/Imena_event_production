@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
 /* ── Design tokens ───────────────────────────────────────────
-   Dark, production-grade palette: black/charcoal surfaces, white type,
-   and an electric-blue accent taken from the stage lighting in the hero.
+   Bright, premium palette: white and soft light-blue surfaces, deep navy
+   headings, the brand's blue for links and accents, and a warm gold for
+   calls to action. Dark navy is reserved for the footer and the lightbox.
+   All text pairings below meet WCAG AA (contrast ratios noted).
    ─────────────────────────────────────────────────────────── */
 @theme {
-  --color-night-950: #05070b;
-  --color-night-900: #0a0e14;
-  --color-night-850: #0e131b;
-  --color-night-800: #121923;
-  --color-night-700: #1b2431;
-  --color-night-600: #283344;
+  /* Surfaces */
+  --color-surface: #f5f7fa; /* secondary background */
+  --color-sky: #eaf4fa; /* light-blue background */
+  --color-cream: #fff8ea; /* warm tint used with gold */
+  --color-line: #e2e8f0; /* borders */
 
-  --color-electric-700: #1559c4;
+  /* Text */
+  --color-ink: #17324f; /* headings — 13.1:1 on white */
+  --color-body: #263445; /* body text — 12.7:1 on white */
+  --color-muted: #4a5a6e; /* secondary text — ≥6.3:1 on every light surface */
+
+  /* Dark navy, for the footer and dark media views */
+  --color-navy-800: #17324f;
+  --color-navy-900: #0f2236;
+  --color-navy-950: #09182a;
+
+  /* Brand blue (from the stage lighting in IMENA's photography) */
+  --color-electric-700: #1559c4; /* link text — 6.5:1 on white */
   --color-electric-600: #1d6ae0;
   --color-electric-500: #2f86ff;
   --color-electric-400: #5ea2ff;
   --color-electric-300: #93c2ff;
+  --color-electric-100: #dcebff;
 
-  /* Secondary text on dark surfaces (≈8:1 on night-900) */
-  --color-fog: #a6b0bf;
-  --color-edge: rgb(255 255 255 / 0.09);
+  /* Premium gold accent */
+  --color-gold-300: #f8d58a;
+  --color-gold-400: #f2b544; /* buttons — ink text on it is 7.1:1 */
+  --color-gold-500: #e5a22e;
+  --color-gold-700: #8a5a0f; /* gold text — 5.9:1 on white */
+
+  /* WhatsApp green, darkened so white button text passes AA (5:1) */
+  --color-whatsapp: #15803d;
+  --color-whatsapp-hover: #116c33;
 
   --font-sans: "Outfit Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-display: "Outfit Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -28,12 +47,14 @@
   --radius-card: 1.25rem;
   --radius-panel: 1.75rem;
 
-  --shadow-glow: 0 0 0 1px rgb(47 134 255 / 0.35), 0 18px 50px -18px rgb(47 134 255 / 0.55);
-  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.3), 0 30px 60px -30px rgb(0 0 0 / 0.8);
+  --shadow-soft: 0 1px 2px rgb(23 50 79 / 0.05), 0 8px 24px -12px rgb(23 50 79 / 0.14);
+  --shadow-lift: 0 2px 6px rgb(23 50 79 / 0.06), 0 24px 48px -20px rgb(23 50 79 / 0.28);
+  --shadow-photo: 0 30px 60px -28px rgb(23 50 79 / 0.45);
+  --shadow-gold: 0 10px 28px -12px rgb(229 162 46 / 0.75);
 
   --animate-page-in: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-hero-zoom: hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-zoom: hero-zoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-meter: meter 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -46,7 +67,7 @@
   to { opacity: 1; transform: none; }
 }
 @keyframes hero-zoom {
-  from { opacity: 0; transform: scale(1.08); }
+  from { opacity: 0; transform: scale(1.04); }
   to { opacity: 1; transform: scale(1); }
 }
 @keyframes meter {
@@ -61,33 +82,33 @@
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
-    @apply bg-night-950 font-sans text-white antialiased;
-    /* Guard against decorative glows causing sideways scroll on phones. */
+    @apply bg-white font-sans text-body antialiased;
+    /* Guard against decorative shapes causing sideways scroll on phones. */
     overflow-x: clip;
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3 {
-    @apply font-display text-balance;
+    @apply font-display text-balance text-ink;
     font-weight: 600;
     letter-spacing: -0.02em;
   }
   p { @apply text-pretty; }
-  ::selection { @apply bg-electric-500 text-white; }
+  ::selection { @apply bg-gold-300 text-ink; }
   :focus-visible {
-    outline: 2px solid var(--color-electric-400);
+    outline: 2px solid var(--color-electric-600);
     outline-offset: 3px;
     border-radius: 0.375rem;
   }
 }
 
-/* Subtle technical grid used behind some sections. */
+/* Subtle technical grid used behind some light sections. */
 @utility bg-grid {
   background-image:
-    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    linear-gradient(rgb(23 50 79 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(23 50 79 / 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -95,6 +116,7 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

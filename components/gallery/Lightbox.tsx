@@ -55,7 +55,7 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
       role="dialog"
       aria-modal="true"
       aria-label={item.caption}
-      className="fixed inset-0 z-[60] flex animate-page-in flex-col bg-night-950/97 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex animate-page-in flex-col bg-navy-950/95 backdrop-blur-sm"
       onClick={onClose}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -111,7 +111,7 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
               type="button"
               onClick={prev}
               aria-label="Previous item"
-              className="absolute top-1/2 left-2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white hover:bg-electric-600 sm:flex"
+              className="absolute top-1/2 left-2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white hover:bg-gold-400 hover:text-ink sm:flex"
             >
               <ChevronLeft className="size-6" />
             </button>
@@ -119,7 +119,7 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
               type="button"
               onClick={next}
               aria-label="Next item"
-              className="absolute top-1/2 right-2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white hover:bg-electric-600 sm:flex"
+              className="absolute top-1/2 right-2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white hover:bg-gold-400 hover:text-ink sm:flex"
             >
               <ChevronRight className="size-6" />
             </button>
@@ -131,14 +131,14 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
         className="px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center text-white"
         onClick={(e) => e.stopPropagation()}
       >
-        <p className="text-sm text-electric-300">{galleryCategoryLabel[item.category]}</p>
+        <p className="text-sm text-gold-300">{galleryCategoryLabel[item.category]}</p>
         <h2 className="mt-1 text-xl sm:text-2xl">{item.caption}</h2>
         {date && (
           <p className="mt-2 flex items-center justify-center gap-1.5 text-sm text-white/65">
             <Calendar className="size-4" /> {date}
           </p>
         )}
-        {count > 1 && <p className="mt-3 text-xs text-white/40 sm:hidden">Swipe to see more</p>}
+        {count > 1 && <p className="mt-3 text-xs text-white/65 sm:hidden">Swipe to see more</p>}
       </div>
     </div>,
     document.body,

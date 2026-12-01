@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
@@ -7,8 +8,7 @@ import { services } from "@/data/services";
 
 export function ServicesOverview() {
   return (
-    <section aria-labelledby="services-title" className="relative isolate border-y border-edge bg-night-900 py-20 sm:py-28">
-      <div aria-hidden className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
+    <section aria-labelledby="services-title" className="bg-surface py-20 sm:py-28">
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionTitle
@@ -22,27 +22,41 @@ export function ServicesOverview() {
           </ButtonLink>
         </div>
 
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map(({ slug, title, summary, icon: Icon }, i) => (
+        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map(({ slug, title, summary, icon: Icon, image }) => (
             <li key={slug} className="flex">
-              <article className="group relative flex w-full flex-col rounded-card border border-edge bg-night-850 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-electric-500/50 hover:shadow-glow">
-                <div className="flex items-start justify-between">
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-electric-600/15 text-electric-400 transition-colors group-hover:bg-electric-600 group-hover:text-white">
-                    <Icon className="size-6" strokeWidth={1.7} />
-                  </span>
-                  <span aria-hidden className="text-sm font-medium text-white/25 tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+              <article className="group relative flex w-full flex-col overflow-hidden rounded-card border border-line bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+                <div className="relative aspect-[16/10] overflow-hidden bg-sky">
+                  {image ? (
+                    <Image
+                      src={image.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                      style={image.position ? { objectPosition: image.position } : undefined}
+                    />
+                  ) : (
+                    <div aria-hidden className="flex size-full items-center justify-center">
+                      <Icon className="size-14 text-electric-700/60" strokeWidth={1.2} />
+                    </div>
+                  )}
                 </div>
-                <h3 className="mt-6 text-xl leading-snug">{title}</h3>
-                <p className="mt-2 flex-1 leading-relaxed text-fog">{summary}</p>
-                <Link
-                  href={`/services#${slug}`}
-                  className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-electric-300 after:absolute after:inset-0 after:rounded-card after:content-['']"
-                >
-                  Learn more <span className="sr-only">about {title}</span>
-                  <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
+                <div className="relative flex flex-1 flex-col p-6 pt-9">
+                  {/* Icon badge overlapping the photo */}
+                  <span className="absolute -top-6 left-6 flex size-12 items-center justify-center rounded-xl border-4 border-white bg-gold-400 text-ink shadow-soft transition-colors group-hover:bg-ink group-hover:text-white">
+                    <Icon className="size-5" strokeWidth={1.9} />
+                  </span>
+                  <h3 className="text-xl leading-snug">{title}</h3>
+                  <p className="mt-2 flex-1 leading-relaxed text-muted">{summary}</p>
+                  <Link
+                    href={`/services#${slug}`}
+                    className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-electric-700 after:absolute after:inset-0 after:rounded-card after:content-['']"
+                  >
+                    Learn more <span className="sr-only">about {title}</span>
+                    <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+                </div>
               </article>
             </li>
           ))}

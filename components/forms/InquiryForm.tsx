@@ -115,13 +115,13 @@ export function InquiryForm({ online }: { online: boolean }) {
         ref={resultRef}
         tabIndex={-1}
         role="status"
-        className="flex animate-page-in flex-col items-center rounded-panel border border-edge bg-night-800 px-6 py-16 text-center outline-none sm:px-12"
+        className="flex animate-page-in flex-col items-center rounded-panel border border-line bg-white px-6 py-16 text-center shadow-soft outline-none sm:px-12"
       >
-        <span className="flex size-16 items-center justify-center rounded-full bg-electric-600/20 text-electric-300">
+        <span className="flex size-16 items-center justify-center rounded-full bg-cream text-gold-700 ring-1 ring-gold-400/50">
           <CircleCheck className="size-8" strokeWidth={1.6} />
         </span>
         <h2 className="mt-6 text-3xl">Inquiry sent</h2>
-        <p className="mt-4 max-w-md text-lg text-fog">
+        <p className="mt-4 max-w-md text-lg text-muted">
           Thank you{submitted.fullName.trim() ? `, ${submitted.fullName.trim().split(" ")[0]}` : ""}. Your event
           inquiry has been sent to our team, and we&apos;ll get back to you at{" "}
           {submitted.email.trim() || submitted.phone.trim()}.
@@ -161,12 +161,12 @@ export function InquiryForm({ online }: { online: boolean }) {
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="inquiry-form-title"
-      className="relative rounded-panel border border-edge bg-night-800 p-6 sm:p-10"
+      className="relative rounded-panel border border-line bg-white p-6 shadow-soft sm:p-10"
     >
       <h2 id="inquiry-form-title" className="text-2xl sm:text-3xl">
         Event inquiry
       </h2>
-      <p className="mt-2 text-fog">
+      <p className="mt-2 text-muted">
         {online
           ? "Tell us about your event. Fill in as much or as little as you like. We just need an email address or phone number to get back to you."
           : "Tell us about your event. Fill in as much or as little as you like, then send it to us with Gmail or WhatsApp."}
@@ -230,7 +230,7 @@ export function InquiryForm({ online }: { online: boolean }) {
             onChange={(e) => update("eventType", e.target.value as EventType)}
             aria-invalid={!!errors.eventType}
             aria-describedby={describedBy("eventType")}
-            className={cn(inputClasses(!!errors.eventType), !values.eventType && "text-white/45")}
+            className={cn(inputClasses(!!errors.eventType), !values.eventType && "text-muted")}
           >
             <option value="" disabled>
               Choose event type
@@ -302,7 +302,7 @@ export function InquiryForm({ online }: { online: boolean }) {
           aria-invalid={!!errors.services}
           aria-describedby={errors.services ? "services-error" : undefined}
         >
-          <legend className="text-sm font-medium text-white">
+          <legend className="text-sm font-semibold text-ink">
             Services needed
           </legend>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -314,8 +314,8 @@ export function InquiryForm({ online }: { online: boolean }) {
                   className={cn(
                     "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2.5 text-sm transition-colors",
                     checked
-                      ? "border-electric-500 bg-electric-600/15 text-white"
-                      : "border-white/15 bg-night-900 text-white/85 hover:border-white/30",
+                      ? "border-electric-600 bg-electric-100 font-medium text-ink"
+                      : "border-slate-300 bg-white text-body hover:border-ink/40",
                   )}
                 >
                   <input
@@ -323,7 +323,7 @@ export function InquiryForm({ online }: { online: boolean }) {
                     name={i === 0 ? "services" : undefined}
                     checked={checked}
                     onChange={(e) => toggleService(option, e.target.checked)}
-                    className="size-4.5 shrink-0 cursor-pointer accent-electric-500"
+                    className="size-4.5 shrink-0 cursor-pointer accent-electric-600"
                   />
                   {option}
                 </label>
@@ -343,24 +343,24 @@ export function InquiryForm({ online }: { online: boolean }) {
               name="contactViaWhatsApp"
               checked={values.contactViaWhatsApp}
               onChange={(e) => update("contactViaWhatsApp", e.target.checked)}
-              className="mt-0.5 size-5 shrink-0 cursor-pointer accent-electric-500"
+              className="mt-0.5 size-5 shrink-0 cursor-pointer accent-electric-600"
             />
-            <span className="text-white/90">I&apos;m happy to be contacted on WhatsApp.</span>
+            <span className="text-body">I&apos;m happy to be contacted on WhatsApp.</span>
           </label>
         )}
       </div>
 
       <div ref={resultRef} tabIndex={-1} className="outline-none">
         {status === "error" && (
-          <p role="alert" className="mt-6 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          <p role="alert" className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
             Your inquiry could not be sent. Please check the highlighted fields and try again, or contact us directly by
             phone or email.
           </p>
         )}
 
         {status === "delivery-failed" && submitted && (
-          <p role="alert" className="mt-6 flex items-start gap-2 rounded-xl border border-electric-500/40 bg-electric-600/10 p-4 font-medium">
-            <Info className="mt-0.5 size-5 shrink-0 text-electric-300" />
+          <p role="alert" className="mt-6 flex items-start gap-2 rounded-xl border border-gold-400/50 bg-cream p-4 font-medium text-ink">
+            <Info className="mt-0.5 size-5 shrink-0 text-gold-700" />
             Sorry, we couldn&apos;t send your inquiry online. Please send it with Gmail or WhatsApp below.
           </p>
         )}
@@ -412,10 +412,10 @@ export function InquiryForm({ online }: { online: boolean }) {
         </div>
       )}
 
-      <p className="mt-5 text-sm leading-relaxed text-fog">
+      <p className="mt-5 text-sm leading-relaxed text-muted">
         We use the details you share only to respond to your inquiry and plan your event. We don&apos;t sell or share
         them with third parties. Questions? Email{" "}
-        <a href={emailUrl()} className="text-electric-300 underline-offset-2 hover:underline">
+        <a href={emailUrl()} className="font-medium text-electric-700 underline-offset-2 hover:underline">
           {siteConfig.contact.email}
         </a>
         .

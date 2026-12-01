@@ -21,17 +21,19 @@ export default function ContactPage() {
         title="Let's Plan Your Next Event"
         intro={
           <>
-            <p className="font-medium text-white">Have an upcoming event?</p>
+            <p className="font-semibold text-ink">Have an upcoming event?</p>
             <p>Tell us about your event, and our team will help you develop the right production solution.</p>
           </>
         }
-        image={{ src: "/images/services/Corporate event.jpg", alt: "" }}
-        imagePosition="50% 60%"
+        image={{
+          src: "/images/gallery/imena-conference-room.jpg",
+          alt: "Meeting room set up by IMENA with delegate microphones, a lectern and a display screen",
+        }}
       />
-      <section className="pb-16 sm:pb-24">
+      <section className="bg-surface py-12 sm:py-16">
         <Container className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div id="quote" className="scroll-mt-28 lg:col-span-7">
-            <Suspense fallback={<div className="h-[70rem] rounded-panel border border-edge bg-night-800" />}>
+            <Suspense fallback={<div className="h-[70rem] rounded-panel border border-line bg-white" />}>
               <InquiryForm online={isOnlineDeliveryConfigured()} />
             </Suspense>
           </div>
